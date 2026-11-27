@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">MyNoteHub</string>
+
+    <!-- Hlavní obrazovka -->
+    <string name="main_title">My notes</string>
+    <string name="search_hint">Search notes…</string>
+    <string name="add_note">Add note</string>
+    <string name="empty_notes">No notes yet. Tap + to add one.</string>
+
+    <!-- Položka seznamu -->
+    <string name="edit_note">Edit note</string>
+    <string name="delete_note">Delete note</string>
+    <string name="note_id">#%1$d</string>
+
+    <!-- Přidání / editace -->
+    <string name="add_note_title">New note</string>
+    <string name="edit_note_title">Edit note</string>
+    <string name="hint_title">Note title</string>
+    <string name="hint_content">Note content</string>
+    <string name="label_category">Category</string>
+    <string name="created_at">Created: %1$s</string>
+    <string name="note_id_label">Note ID: %1$d</string>
+    <string name="save_note">Save note</string>
+    <string name="save_changes">Save changes</string>
+    <string name="error_fill_all">Please fill in both title and content</string>
+    <string name="error_note_not_found">Note not found</string>
+
+    <!-- Potvrzení mazání -->
+    <string name="delete_confirm_title">Delete note</string>
+    <string name="delete_confirm_message">Do you really want to delete this note?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <!-- Štítky a filtry -->
+    <string name="label_tag">Tag</string>
+    <string name="hint_tag">e.g. shopping (optional)</string>
+    <string name="tag_display">🏷 %1$s</string>
+    <string name="filter_all_categories">All categories</string>
+    <string name="filter_all_tags">All tags</string>
+    <string name="filter_category">Filter by category</string>
+    <string name="filter_tag">Filter by tag</string>
+    <string name="no_results">No notes match your search or filter.</string>
+
+    <!-- Kategorie – pořadí musí odpovídat Categories.keys -->
+    <string-array name="category_labels">
+        <item>General</item>
+        <item>School</item>
+        <item>Work</item>
+        <item>Personal</item>
+    </string-array>
+</resources>
