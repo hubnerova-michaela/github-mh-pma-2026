@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Image to App</string>
+    <string name="content_desc_image">Vybraný obrázek</string>
+    <string name="button_take_image">Vybrat obrázek</string>
+
+    <!-- úpravy -->
+    <string name="button_rotate_left">↺ Doleva</string>
+    <string name="button_rotate_right">↻ Doprava</string>
+    <string name="button_grayscale">Černobíle</string>
+    <string name="button_color">Barevně</string>
+    <string name="button_share">Sdílet</string>
+    <string name="share_title">Sdílet obrázek přes…</string>
+
+    <!-- info o obrázku -->
+    <string name="info_empty">Zatím není vybraný žádný obrázek.</string>
+    <string name="info_unknown">neznámé</string>
+    <string name="info_text">Soubor: %1$s\nRozměry: %2$d × %3$d px\nVelikost: %4$s\nTyp: %5$s</string>
+    <string name="error_load">Obrázek se nepodařilo načíst</string>
+</resources>
