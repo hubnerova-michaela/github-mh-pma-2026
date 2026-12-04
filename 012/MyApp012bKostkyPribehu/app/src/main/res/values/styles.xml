@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- jedna kostka, ať to nemusím psát u všech šesti -->
+    <style name="Die">
+        <item name="android:layout_width">88dp</item>
+        <item name="android:layout_height">88dp</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:background">@drawable/bg_die</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">44sp</item>
+    </style>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Uhádni číslo</string>
+    <string name="title">Uhádni číslo v intervalu 1 až %1$d</string>
+    <string name="difficulty">Obtížnost:</string>
+    <string name="range_10">1-10</string>
+    <string name="range_50">1-50</string>
+    <string name="range_100">1-100</string>
+    <string name="hint_guess">Tvůj tip</string>
+    <string name="button_check">Zkontrolovat tip</string>
+    <string name="button_new_game">Nová hra</string>
+    <string name="attempts">Pokusů: %1$d</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Kostky příběhu</string>
+    <string name="title">Kostky příběhu</string>
+    <string name="subtitle">Začni první větou a vymysli příběh, ve kterém se objeví všech šest obrázků.</string>
+    <string name="tap_hint">Klepnutím na kostku ji hodíš znovu</string>
+    <string name="button_roll">Hodit všemi kostkami</string>
+    <string name="button_start">Spustit čas</string>
+    <string name="button_pause">Pauza</string>
+    <string name="time_up">Čas vypršel! Jak to celé dopadlo?</string>
+    <string name="time_format">%1$d:%2$02d</string>
+
+    <string-array name="first_sentences">
+        <item>Nikdo nečekal, že se zrovna dnes ozve zaklepání na dveře.</item>
+        <item>Mapa, kterou vítr přivál k nohám, ukazovala úplně jiné město.</item>
+        <item>Všechny hodiny ve městě se najednou zastavily na stejné minutě.</item>
+        <item>Ve schránce ležel dopis bez známky a bez odesílatele.</item>
+        <item>Tohle léto mělo být úplně obyčejné.</item>
+        <item>Výtah místo do přízemí zamířil někam pod zem.</item>
+        <item>Když zhasla světla, z půdy se ozvalo tiché cvakání.</item>
+        <item>Na nádraží zastavil vlak, který nebyl v žádném jízdním řádu.</item>
+        <item>Bylo to poprvé, co pes odmítl jít na procházku.</item>
+        <item>Za skříní se objevily dveře, které tam ještě včera nebyly.</item>
+        <item>Celá vesnice se probudila a nikdo si nepamatoval včerejšek.</item>
+        <item>Starý telefon v obýváku zazvonil, i když už roky nebyl zapojený.</item>
+    </string-array>
+</resources>
