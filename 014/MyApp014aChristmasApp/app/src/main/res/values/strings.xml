@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Adventní kalendář</string>
+
+    <!-- Navigace -->
+    <string name="nav_today">Dnes</string>
+    <string name="nav_calendar">Kalendář</string>
+    <string name="nav_summary">Souhrn</string>
+    <string name="nav_settings">Nastavení</string>
+    <string name="nav_about">O aplikaci</string>
+
+    <!-- Dočasné texty, než obrazovky naplníme -->
+    <string name="placeholder_today">Dnešní okénko</string>
+    <string name="placeholder_calendar">Přehled kalendáře</string>
+    <string name="placeholder_summary">Souhrn adventu</string>
+    <string name="placeholder_settings">Nastavení</string>
+    <string name="placeholder_about">O aplikaci</string>
+</resources>
