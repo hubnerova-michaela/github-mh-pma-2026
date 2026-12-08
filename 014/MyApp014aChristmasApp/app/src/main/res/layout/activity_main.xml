@@ -12,14 +12,17 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/pine_deep"
         android:orientation="vertical">
 
+        <!-- Pozadí LinearLayoutu (pine_deep) je vidět i pod stavovou lištou, splyne s toolbarem -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            app:titleTextColor="@android:color/white" />
+            android:background="@color/pine_deep"
+            app:titleTextAppearance="@style/TextAppearance.Advent.Toolbar"
+            app:titleTextColor="@color/cream" />
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nav_host_fragment"
@@ -27,6 +30,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:background="@color/pine_night"
             app:defaultNavHost="true"
             app:navGraph="@navigation/nav_graph" />
 
@@ -34,6 +38,8 @@
             android:id="@+id/bottomNav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:itemTextAppearanceActive="@style/TextAppearance.Advent.NavLabel"
+            app:itemTextAppearanceInactive="@style/TextAppearance.Advent.NavLabel"
             app:menu="@menu/bottom_menu" />
     </LinearLayout>
 
@@ -43,6 +49,7 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        app:itemTextAppearance="@style/TextAppearance.Advent.NavLabel"
         app:menu="@menu/drawer_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

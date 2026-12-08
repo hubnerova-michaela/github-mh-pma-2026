@@ -2,4 +2,24 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Pozadí a lišty (tmavá jedle) -->
+    <color name="pine_night">#123326</color>
+    <color name="pine_deep">#0D271D</color>
+    <color name="pine_dark">#173528</color>
+    <color name="pine">#2F6B4F</color>
+
+    <!-- Deska kalendáře -->
+    <color name="berry">#B5313A</color>
+
+    <!-- Pastelové barvy okének -->
+    <color name="cream">#F6EBDD</color>
+    <color name="mint">#CFE8DC</color>
+    <color name="blush">#F6CAD3</color>
+    <color name="gold">#F2C14E</color>
+
+    <!-- Texty a stavy -->
+    <color name="gold_dark">#5A3500</color>
+    <color name="frost">#BFD8CB</color>
+    <color name="missed_grey">#8C969C</color>
 </resources>

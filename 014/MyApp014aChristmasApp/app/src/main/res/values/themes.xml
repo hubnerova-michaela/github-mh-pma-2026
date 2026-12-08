@@ -1,9 +1,42 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.MyApp014aChristmasApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Aplikace má jen jeden (tmavý) vzhled, proto Dark místo DayNight -->
+    <style name="Base.Theme.MyApp014aChristmasApp" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Zlatá pro tlačítka, přepínače apod. -->
+        <item name="colorPrimary">@color/gold</item>
+        <item name="colorOnPrimary">@color/gold_dark</item>
+
+        <!-- Zvýraznění vybrané položky ve spodní liště a v bočním menu -->
+        <item name="colorSecondaryContainer">@color/pine</item>
+        <item name="colorOnSecondaryContainer">@color/cream</item>
+
+        <!-- Pozadí obrazovek a texty na něm -->
+        <item name="colorSurface">@color/pine_night</item>
+        <item name="colorOnSurface">@color/cream</item>
+        <item name="colorOnSurfaceVariant">@color/frost</item>
+        <item name="android:colorBackground">@color/pine_night</item>
+        <item name="android:windowBackground">@color/pine_night</item>
+
+        <!-- Spodní lišta a boční menu -->
+        <item name="colorSurfaceContainer">@color/pine_deep</item>
+        <item name="colorSurfaceContainerLow">@color/pine_dark</item>
+
+        <!-- Výchozí písmo pro všechny texty -->
+        <item name="android:fontFamily">@font/baloo2</item>
     </style>
 
     <style name="Theme.MyApp014aChristmasApp" parent="Base.Theme.MyApp014aChristmasApp" />
+
+    <!-- Nadpis v horní liště -->
+    <style name="TextAppearance.Advent.Toolbar" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/baloo2</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <!-- Popisky ve spodní liště a v bočním menu -->
+    <style name="TextAppearance.Advent.NavLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/baloo2</item>
+        <item name="android:textSize">14sp</item>
+    </style>
 </resources>

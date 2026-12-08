@@ -1,0 +1,8 @@
+Zdroje (písma, obrázky)
+
+app/src/main/res/font/baloo2_regular.ttf
+app/src/main/res/font/baloo2_bold.ttf
+  písmo: Baloo 2 (Regular 400, Bold 700)
+  autor: The Baloo 2 Project Authors (Ek Type)
+  licence: SIL Open Font License 1.1 (plné znění v OFL.txt)
+  https://fonts.google.com/specimen/Baloo+2
