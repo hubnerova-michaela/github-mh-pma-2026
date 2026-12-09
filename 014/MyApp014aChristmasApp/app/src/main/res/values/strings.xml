@@ -7,9 +7,9 @@
     <string name="nav_summary">Souhrn</string>
     <string name="nav_settings">Nastavení</string>
     <string name="nav_about">O aplikaci</string>
+    <string name="nav_day">{day}. prosince</string>
 
     <!-- Dočasné texty, než obrazovky naplníme -->
-    <string name="placeholder_calendar">Přehled kalendáře</string>
     <string name="placeholder_summary">Souhrn adventu</string>
     <string name="placeholder_about">O aplikaci</string>
 
@@ -38,6 +38,15 @@
     <string name="today_not_started_text">První okénko se otevře 1. prosince.</string>
     <string name="today_after_title">Vánoce jsou tady</string>
     <string name="today_after_text">Podívej se, jaký byl tvůj advent, v Souhrnu.</string>
+
+    <!-- Detail dne otevřený z kalendáře -->
+    <string name="day_detail_subtitle">Okénko z adventního kalendáře</string>
+
+    <!-- Kalendář -->
+    <string name="calendar_hint">Klepni na okénko. Zamčená se otevřou ve svůj den.</string>
+    <string name="calendar_locked">Tohle okénko se otevře %d. prosince.</string>
+    <string name="calendar_opened_emoji">🎁</string>
+    <string name="calendar_opened_window">%1$s\n%2$d</string>
 
     <!-- Nálady (ukládá se přímo emoji) -->
     <string name="mood_great">🤩</string>

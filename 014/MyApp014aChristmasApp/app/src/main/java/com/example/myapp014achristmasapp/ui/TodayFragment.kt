@@ -24,6 +24,11 @@ import kotlinx.coroutines.launch
 
 class TodayFragment : Fragment() {
 
+    companion object {
+        // Název argumentu navigace (stejný jako <argument android:name="day"> v nav_graph.xml)
+        const val ARG_DAY = "day"
+    }
+
     private var _binding: FragmentTodayBinding? = null
     private val binding get() = _binding!!
 
@@ -51,38 +56,43 @@ class TodayFragment : Fragment() {
             // Dnešní den (může být nastavený testovací den)
             val today = AdventSettings.getToday(requireContext())
 
+            // Z kalendáře přijde číslo dne jako argument. Na obrazovce Dnes argument není -> 0 -> dnešek
+            val selectedDay = arguments?.getInt(ARG_DAY) ?: 0
+            val day = if (selectedDay > 0) selectedDay else today
+
             when {
                 // Ještě není prosinec
-                today == 0 -> showMessage(R.string.today_not_started_title, R.string.today_not_started_text)
+                day == 0 -> showMessage(R.string.today_not_started_title, R.string.today_not_started_text)
 
                 // Po Štědrém dni
-                today > 24 -> showMessage(R.string.today_after_title, R.string.today_after_text)
+                day > 24 -> showMessage(R.string.today_after_title, R.string.today_after_text)
 
                 // Advent (1.–24. prosince)
                 else -> {
                     // Když den ještě nemá v databázi záznam, začneme s prázdným postupem
-                    progress = dao.getDay(today) ?: DayProgress(day = today)
-                    showDay(today)
+                    progress = dao.getDay(day) ?: DayProgress(day = day)
+                    showDay(day, isToday = day == today)
                 }
             }
         }
     }
 
-    private fun showDay(today: Int) {
-        binding.tvTodayDate.text = getString(R.string.today_date, today)
+    private fun showDay(day: Int, isToday: Boolean) {
+        binding.tvTodayDate.text = getString(R.string.today_date, day)
 
-        val daysLeft = 24 - today
-        binding.tvDaysLeft.text = if (daysLeft == 0) {
-            getString(R.string.today_christmas_eve)
-        } else {
+        val daysLeft = 24 - day
+        binding.tvDaysLeft.text = when {
+            // Starší okénko otevřené z kalendáře – odpočet tu nedává smysl
+            !isToday -> getString(R.string.day_detail_subtitle)
+            daysLeft == 0 -> getString(R.string.today_christmas_eve)
             // Čeština má víc tvarů (1 den, 2 dny, 5 dní) -> plurals v strings.xml
-            resources.getQuantityString(R.plurals.today_days_left, daysLeft, daysLeft)
+            else -> resources.getQuantityString(R.plurals.today_days_left, daysLeft, daysLeft)
         }
 
-        binding.tvDoorNumber.text = today.toString()
+        binding.tvDoorNumber.text = day.toString()
 
         // Obsah připravíme hned, ale ukážeme ho až po otevření dvířek
-        val content = AdventContent.getDay(today)
+        val content = AdventContent.getDay(day)
         if (content != null) {
             fillContent(content)
         }

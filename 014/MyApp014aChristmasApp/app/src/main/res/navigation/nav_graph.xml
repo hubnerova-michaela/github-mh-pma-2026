@@ -13,12 +13,31 @@
     <fragment
         android:id="@+id/calendarFragment"
         android:name="com.example.myapp014achristmasapp.ui.CalendarFragment"
-        android:label="@string/nav_calendar" />
+        android:label="@string/nav_calendar">
+
+        <!-- Klepnutí na okénko v kalendáři otevře detail dne -->
+        <action
+            android:id="@+id/action_calendar_to_day"
+            app:destination="@id/dayFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/summaryFragment"
         android:name="com.example.myapp014achristmasapp.ui.SummaryFragment"
         android:label="@string/nav_summary" />
+
+    <!-- Detail dne z kalendáře: stejný fragment jako Dnes, jen dostane číslo dne.
+         {day} v nadpisu se nahradí hodnotou argumentu (např. "5. prosince"). -->
+    <fragment
+        android:id="@+id/dayFragment"
+        android:name="com.example.myapp014achristmasapp.ui.TodayFragment"
+        android:label="@string/nav_day">
+
+        <argument
+            android:name="day"
+            android:defaultValue="0"
+            app:argType="integer" />
+    </fragment>
 
     <!-- Doplňkové obrazovky v bočním menu -->
     <fragment
