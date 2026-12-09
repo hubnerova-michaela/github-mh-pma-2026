@@ -1,15 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Zatím jen ukazuje, který je den. Okénko s animací přijde v další featuře. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
     tools:context=".ui.TodayFragment">
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/tvTodayDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="@string/placeholder_today"
-        android:textSize="24sp" />
+        android:textColor="@color/gold"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        tools:text="8. prosince" />
 
-</FrameLayout>
+    <TextView
+        android:id="@+id/tvDaysLeft"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/frost"
+        android:textSize="18sp"
+        tools:text="Do Štědrého dne zbývá 16 dní" />
+
+    <TextView
+        android:id="@+id/tvTodayPreview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:textColor="@color/cream"
+        android:textSize="18sp"
+        tools:text="Dnešní písnička: Jingle Bells" />
+
+</LinearLayout>

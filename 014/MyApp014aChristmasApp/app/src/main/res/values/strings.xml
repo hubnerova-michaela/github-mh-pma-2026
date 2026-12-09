@@ -9,9 +9,32 @@
     <string name="nav_about">O aplikaci</string>
 
     <!-- Dočasné texty, než obrazovky naplníme -->
-    <string name="placeholder_today">Dnešní okénko</string>
     <string name="placeholder_calendar">Přehled kalendáře</string>
     <string name="placeholder_summary">Souhrn adventu</string>
-    <string name="placeholder_settings">Nastavení</string>
     <string name="placeholder_about">O aplikaci</string>
+
+    <!-- Dnes -->
+    <string name="today_date">%d. prosince</string>
+    <string name="today_christmas_eve">Dnes je Štědrý den!</string>
+    <plurals name="today_days_left">
+        <item quantity="one">Do Štědrého dne zbývá %d den</item>
+        <item quantity="few">Do Štědrého dne zbývají %d dny</item>
+        <item quantity="many">Do Štědrého dne zbývá %d dne</item>
+        <item quantity="other">Do Štědrého dne zbývá %d dní</item>
+    </plurals>
+    <string name="today_song">Dnešní písnička: %s</string>
+    <string name="today_no_content">Obsah tohohle dne ještě chybí.</string>
+    <string name="today_not_started_title">Advent ještě nezačal</string>
+    <string name="today_not_started_text">První okénko se otevře 1. prosince.</string>
+    <string name="today_after_title">Vánoce jsou tady</string>
+    <string name="today_after_text">Podívej se, jaký byl tvůj advent, v Souhrnu.</string>
+
+    <!-- Nastavení -->
+    <string name="settings_title">Testovací režim</string>
+    <string name="settings_info">Okénka se otevírají podle data v telefonu. Pro vyzkoušení si tu můžeš nastavit libovolný den adventu.</string>
+    <string name="settings_simulate">Simulovat den</string>
+    <string name="settings_simulated_day">Simulovaný den: %d. prosince</string>
+    <string name="settings_real_date">Datum v telefonu: %1$d. %2$d. %3$d</string>
+    <string name="settings_save">Uložit</string>
+    <string name="settings_saved">Nastavení uloženo</string>
 </resources>
