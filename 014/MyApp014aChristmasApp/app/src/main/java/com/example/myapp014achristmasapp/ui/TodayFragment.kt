@@ -9,19 +9,31 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.widget.Toast
+import androidx.core.view.children
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.myapp014achristmasapp.R
 import com.example.myapp014achristmasapp.data.AdventContent
+import com.example.myapp014achristmasapp.data.AdventDatabaseInstance
 import com.example.myapp014achristmasapp.data.AdventDay
 import com.example.myapp014achristmasapp.data.AdventSettings
+import com.example.myapp014achristmasapp.data.DayProgress
 import com.example.myapp014achristmasapp.databinding.FragmentTodayBinding
+import com.google.android.material.chip.Chip
 import kotlinx.coroutines.launch
 
 class TodayFragment : Fragment() {
 
     private var _binding: FragmentTodayBinding? = null
     private val binding get() = _binding!!
+
+    // Přístup k tabulce s postupem (databáze se vytvoří až při prvním použití)
+    private val dao by lazy {
+        AdventDatabaseInstance.getDatabase(requireContext()).dayProgressDao()
+    }
+
+    // Postup v dnešním dni – načtený z databáze, po každé změně ho uložíme znovu
+    private lateinit var progress: DayProgress
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -34,45 +46,58 @@ class TodayFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Dnešní den čteme z DataStore (může být nastavený testovací den) -> korutina
+        // DataStore i Room jsou suspend funkce -> všechno načteme v korutině
         viewLifecycleOwner.lifecycleScope.launch {
+            // Dnešní den (může být nastavený testovací den)
             val today = AdventSettings.getToday(requireContext())
-            showDay(today)
+
+            when {
+                // Ještě není prosinec
+                today == 0 -> showMessage(R.string.today_not_started_title, R.string.today_not_started_text)
+
+                // Po Štědrém dni
+                today > 24 -> showMessage(R.string.today_after_title, R.string.today_after_text)
+
+                // Advent (1.–24. prosince)
+                else -> {
+                    // Když den ještě nemá v databázi záznam, začneme s prázdným postupem
+                    progress = dao.getDay(today) ?: DayProgress(day = today)
+                    showDay(today)
+                }
+            }
         }
     }
 
     private fun showDay(today: Int) {
-        when {
-            // Ještě není prosinec
-            today == 0 -> showMessage(R.string.today_not_started_title, R.string.today_not_started_text)
+        binding.tvTodayDate.text = getString(R.string.today_date, today)
 
-            // Po Štědrém dni
-            today > 24 -> showMessage(R.string.today_after_title, R.string.today_after_text)
+        val daysLeft = 24 - today
+        binding.tvDaysLeft.text = if (daysLeft == 0) {
+            getString(R.string.today_christmas_eve)
+        } else {
+            // Čeština má víc tvarů (1 den, 2 dny, 5 dní) -> plurals v strings.xml
+            resources.getQuantityString(R.plurals.today_days_left, daysLeft, daysLeft)
+        }
 
-            // Advent (1.–24. prosince)
-            else -> {
-                binding.tvTodayDate.text = getString(R.string.today_date, today)
+        binding.tvDoorNumber.text = today.toString()
 
-                val daysLeft = 24 - today
-                binding.tvDaysLeft.text = if (daysLeft == 0) {
-                    getString(R.string.today_christmas_eve)
-                } else {
-                    // Čeština má víc tvarů (1 den, 2 dny, 5 dní) -> plurals v strings.xml
-                    resources.getQuantityString(R.plurals.today_days_left, daysLeft, daysLeft)
-                }
+        // Obsah připravíme hned, ale ukážeme ho až po otevření dvířek
+        val content = AdventContent.getDay(today)
+        if (content != null) {
+            fillContent(content)
+        }
+        val hasContent = content != null
 
-                binding.tvDoorNumber.text = today.toString()
+        // Bez většího "odstupu kamery" by se dvířka při otočení v 3D moc deformovala
+        binding.layoutDoor.cameraDistance = 8000 * resources.displayMetrics.density
 
-                // Obsah připravíme hned, ale ukážeme ho až po otevření dvířek
-                val content = AdventContent.getDay(today)
-                if (content != null) {
-                    fillContent(content)
-                }
-
-                binding.layoutDoor.setOnClickListener {
-                    openDoor(hasContent = content != null)
-                }
-            }
+        if (progress.opened) {
+            // Okénko už bylo otevřené dřív -> rovnou ho ukážeme otevřené, bez animace
+            binding.layoutDoor.rotationY = 75f
+            binding.layoutDoor.isClickable = false
+            revealContent(hasContent, animate = false)
+        } else {
+            binding.layoutDoor.setOnClickListener { openDoor(hasContent) }
         }
     }
 
@@ -83,48 +108,78 @@ class TodayFragment : Fragment() {
         binding.layoutBoard.visibility = View.GONE
     }
 
-    // Naplní karty textem a tlačítkům nastaví odkazy
+    // Naplní karty textem, nastaví odkazy a načte uloženou výzvu a náladu
     private fun fillContent(content: AdventDay) {
         binding.tvSongTitle.text = content.songTitle
         binding.tvFunFact.text = content.funFact
         binding.tvVideoTitle.text = content.videoTitle
-        binding.tvChallenge.text = content.challenge
 
         binding.btnSong.setOnClickListener { openLink(content.songUrl) }
         binding.btnVideo.setOnClickListener { openLink(content.videoUrl) }
+
+        // Výzva: nejdřív nastavíme uložený stav, až potom listener (jinak by se hned uložilo)
+        binding.cbChallenge.text = content.challenge
+        binding.cbChallenge.isChecked = progress.challengeDone
+        binding.cbChallenge.setOnCheckedChangeListener { _, isChecked ->
+            saveProgress(progress.copy(challengeDone = isChecked))
+        }
+
+        // Nálada: najdeme čip, jehož emoji je uložené v databázi, a označíme ho
+        val savedChip = binding.chipGroupMood.children
+            .map { it as Chip }
+            .find { it.text.toString() == progress.mood }
+        savedChip?.isChecked = true
+
+        binding.chipGroupMood.setOnCheckedStateChangeListener { group, checkedIds ->
+            // Žádný vybraný čip (uživatel výběr zrušil) = prázdná nálada
+            val mood = if (checkedIds.isEmpty()) {
+                ""
+            } else {
+                group.findViewById<Chip>(checkedIds[0]).text.toString()
+            }
+            saveProgress(progress.copy(mood = mood))
+        }
     }
 
     // Animace otevření: dvířka se otočí kolem levého okraje jako skutečné okénko
+    // (bod otáčení je nastavený v XML přes transformPivotX/Y)
     private fun openDoor(hasContent: Boolean) {
         val door = binding.layoutDoor
         door.isClickable = false // během animace a po otevření už klepnutí nic nedělá
 
-        // Bod otáčení = levý okraj dvířek (jako panty)
-        door.pivotX = 0f
-        door.pivotY = door.height / 2f
-        // Bez většího "odstupu kamery" by se dvířka při otočení v 3D moc deformovala
-        door.cameraDistance = 8000 * resources.displayMetrics.density
+        // Otevření uložíme hned, i kdyby uživatel z obrazovky odešel uprostřed animace
+        saveProgress(progress.copy(opened = true))
 
         door.animate()
             .rotationY(75f) // kladný úhel = pravý okraj jde k nám; dvířka zůstanou pootevřená
             .setDuration(900)
             .setInterpolator(DecelerateInterpolator())
-            .withEndAction { revealContent(hasContent) } // spustí se až po dokončení animace
+            .withEndAction { revealContent(hasContent, animate = true) } // až po dokončení animace
             .start()
     }
 
-    // Obsah (nebo hláška, že chybí) se plynule vysune zespodu
-    private fun revealContent(hasContent: Boolean) {
+    // Ukáže obsah (nebo hlášku, že chybí); při animaci se plynule vysune zespodu
+    private fun revealContent(hasContent: Boolean, animate: Boolean) {
         val target = if (hasContent) binding.layoutContent else binding.tvNoContent
-
-        target.alpha = 0f
-        target.translationY = 60f
         target.visibility = View.VISIBLE
-        target.animate()
-            .alpha(1f)
-            .translationY(0f)
-            .setDuration(500)
-            .start()
+
+        if (animate) {
+            target.alpha = 0f
+            target.translationY = 60f
+            target.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(500)
+                .start()
+        }
+    }
+
+    // Uloží změněný postup do databáze (Room) a zapamatuje si ho pro další změny
+    private fun saveProgress(newProgress: DayProgress) {
+        progress = newProgress
+        viewLifecycleOwner.lifecycleScope.launch {
+            dao.save(newProgress)
+        }
     }
 
     // Otevře odkaz v aplikaci, která ho umí zobrazit (YouTube, Spotify, prohlížeč...)

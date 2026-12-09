@@ -20,6 +20,8 @@
         <!-- Spodní lišta a boční menu -->
         <item name="colorSurfaceContainer">@color/pine_deep</item>
         <item name="colorSurfaceContainerLow">@color/pine_dark</item>
+        <!-- Pozadí dialogů -->
+        <item name="colorSurfaceContainerHigh">@color/pine_dark</item>
 
         <!-- Výchozí písmo pro všechny texty -->
         <item name="android:fontFamily">@font/baloo2</item>
@@ -45,6 +47,17 @@
         <item name="cardBackgroundColor">@color/pine_dark</item>
         <item name="cardCornerRadius">20dp</item>
         <item name="contentPadding">20dp</item>
+    </style>
+
+    <!-- Čip s emoji pro výběr nálady (bez fajfky, vybraný má zelené pozadí) -->
+    <style name="Widget.Advent.MoodChip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">22sp</item>
+        <item name="checkedIconVisible">false</item>
+        <!-- menší vnitřní okraje, aby se všech 5 nálad vešlo na jeden řádek -->
+        <item name="textStartPadding">4dp</item>
+        <item name="textEndPadding">4dp</item>
     </style>
 
     <!-- Malý nadpis nad obsahem karty -->

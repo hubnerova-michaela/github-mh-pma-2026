@@ -31,12 +31,20 @@
     <string name="today_video_label">🎬 Video dne</string>
     <string name="today_video_button">Pustit video</string>
     <string name="today_challenge_label">⭐ Výzva dne</string>
+    <string name="today_mood_label">😊 Nálada dne</string>
     <string name="today_link_error">Odkaz se nepodařilo otevřít</string>
     <string name="today_no_content">Obsah tohohle dne ještě chybí.</string>
     <string name="today_not_started_title">Advent ještě nezačal</string>
     <string name="today_not_started_text">První okénko se otevře 1. prosince.</string>
     <string name="today_after_title">Vánoce jsou tady</string>
     <string name="today_after_text">Podívej se, jaký byl tvůj advent, v Souhrnu.</string>
+
+    <!-- Nálady (ukládá se přímo emoji) -->
+    <string name="mood_great">🤩</string>
+    <string name="mood_happy">😊</string>
+    <string name="mood_ok">😐</string>
+    <string name="mood_tired">😴</string>
+    <string name="mood_sad">😢</string>
 
     <!-- Nastavení -->
     <string name="settings_title">Testovací režim</string>
@@ -46,4 +54,10 @@
     <string name="settings_real_date">Datum v telefonu: %1$d. %2$d. %3$d</string>
     <string name="settings_save">Uložit</string>
     <string name="settings_saved">Nastavení uloženo</string>
+    <string name="settings_reset">Vymazat postup</string>
+    <string name="settings_reset_title">Vymazat postup?</string>
+    <string name="settings_reset_message">Všechna okénka se znovu zavřou a smažou se splněné výzvy i nálady. Nejde to vrátit zpět.</string>
+    <string name="settings_reset_confirm">Vymazat</string>
+    <string name="settings_reset_cancel">Zrušit</string>
+    <string name="settings_reset_done">Postup vymazán</string>
 </resources>

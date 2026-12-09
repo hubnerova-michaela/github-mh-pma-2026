@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -47,6 +48,10 @@ dependencies {
 
     // Preferences DataStore (nastavení – testovací den)
     implementation("androidx.datastore:datastore-preferences:1.0.0")
+
+    // Room 3 (databáze – postup v kalendáři) + KSP generátor kódu
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

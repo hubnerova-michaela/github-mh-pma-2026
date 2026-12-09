@@ -2,6 +2,7 @@
 <!-- Dnešní okénko: nahoře datum, pod ním deska s dvířky.
      Po otevření dvířek se pod deskou objeví karty s obsahem dne. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -55,12 +56,16 @@
                 android:text="@string/today_behind_door"
                 android:textSize="72sp" />
 
-            <!-- Dvířka, která se po klepnutí otevřou -->
+            <!-- Dvířka, která se po klepnutí otevřou.
+                 transformPivot = bod otáčení: levý okraj (panty), svisle uprostřed
+                 (výška dvířek je 280dp - 2 × 16dp padding = 248dp, polovina 124dp) -->
             <LinearLayout
                 android:id="@+id/layoutDoor"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_door"
+                android:transformPivotX="0dp"
+                android:transformPivotY="124dp"
                 android:clickable="true"
                 android:contentDescription="@string/today_door_description"
                 android:focusable="true"
@@ -208,7 +213,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Výzva dne (odškrtávání přidáme spolu s ukládáním postupu) -->
+            <!-- Výzva dne – odškrtnutí se ukládá do databáze -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Advent.ContentCard"
                 android:layout_width="match_parent"
@@ -226,13 +231,61 @@
                         android:text="@string/today_challenge_label"
                         android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
 
-                    <TextView
-                        android:id="@+id/tvChallenge"
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/cbChallenge"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="@color/cream"
                         android:textSize="16sp"
                         tools:text="Pusť si dnešní písničku a zazpívej aspoň refrén nahlas." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Nálada dne – vybrat jde jen jedna (singleSelection), ukládá se do databáze -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Advent.ContentCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/today_mood_label"
+                        android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupMood"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.Advent.MoodChip"
+                            android:text="@string/mood_great" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.Advent.MoodChip"
+                            android:text="@string/mood_happy" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.Advent.MoodChip"
+                            android:text="@string/mood_ok" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.Advent.MoodChip"
+                            android:text="@string/mood_tired" />
+
+                        <com.google.android.material.chip.Chip
+                            style="@style/Widget.Advent.MoodChip"
+                            android:text="@string/mood_sad" />
+                    </com.google.android.material.chip.ChipGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

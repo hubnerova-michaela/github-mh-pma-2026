@@ -8,9 +8,11 @@ import androidx.datastore.preferences.core.edit
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.myapp014achristmasapp.R
+import com.example.myapp014achristmasapp.data.AdventDatabaseInstance
 import com.example.myapp014achristmasapp.data.AdventSettings
 import com.example.myapp014achristmasapp.data.dataStore
 import com.example.myapp014achristmasapp.databinding.FragmentSettingsBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -68,6 +70,26 @@ class SettingsFragment : Fragment() {
                 }
                 Snackbar.make(binding.root, R.string.settings_saved, Snackbar.LENGTH_SHORT).show()
             }
+        }
+
+        binding.btnResetProgress.setOnClickListener { confirmReset() }
+    }
+
+    // Potvrzovací dialog před smazáním postupu (smazání nejde vrátit).
+    // MaterialAlertDialogBuilder = stejné jako AlertDialog.Builder, jen převezme barvy a písmo z tématu
+    private fun confirmReset() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.settings_reset_title)
+            .setMessage(R.string.settings_reset_message)
+            .setPositiveButton(R.string.settings_reset_confirm) { _, _ -> resetProgress() }
+            .setNegativeButton(R.string.settings_reset_cancel, null)
+            .show()
+    }
+
+    private fun resetProgress() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            AdventDatabaseInstance.getDatabase(requireContext()).dayProgressDao().deleteAll()
+            Snackbar.make(binding.root, R.string.settings_reset_done, Snackbar.LENGTH_SHORT).show()
         }
     }
 
