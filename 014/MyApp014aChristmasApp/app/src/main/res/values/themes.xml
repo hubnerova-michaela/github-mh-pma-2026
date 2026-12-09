@@ -39,4 +39,18 @@
         <item name="android:fontFamily">@font/baloo2</item>
         <item name="android:textSize">14sp</item>
     </style>
+
+    <!-- Karta s obsahem okénka (písnička, zajímavost, video, výzva) -->
+    <style name="Widget.Advent.ContentCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/pine_dark</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="contentPadding">20dp</item>
+    </style>
+
+    <!-- Malý nadpis nad obsahem karty -->
+    <style name="TextAppearance.Advent.CardLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/baloo2</item>
+        <item name="android:textColor">@color/frost</item>
+        <item name="android:textSize">14sp</item>
+    </style>
 </resources>

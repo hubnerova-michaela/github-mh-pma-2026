@@ -22,7 +22,16 @@
         <item quantity="many">Do Štědrého dne zbývá %d dne</item>
         <item quantity="other">Do Štědrého dne zbývá %d dní</item>
     </plurals>
-    <string name="today_song">Dnešní písnička: %s</string>
+    <string name="today_door_hint">Klepni a otevři</string>
+    <string name="today_door_description">Otevřít dnešní okénko</string>
+    <string name="today_behind_door">🎁</string>
+    <string name="today_song_label">🎵 Písnička dne</string>
+    <string name="today_song_button">Poslechnout</string>
+    <string name="today_fact_label">💡 Zajímavost dne</string>
+    <string name="today_video_label">🎬 Video dne</string>
+    <string name="today_video_button">Pustit video</string>
+    <string name="today_challenge_label">⭐ Výzva dne</string>
+    <string name="today_link_error">Odkaz se nepodařilo otevřít</string>
     <string name="today_no_content">Obsah tohohle dne ještě chybí.</string>
     <string name="today_not_started_title">Advent ještě nezačal</string>
     <string name="today_not_started_text">První okénko se otevře 1. prosince.</string>

@@ -1,41 +1,240 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Zatím jen ukazuje, který je den. Okénko s animací přijde v další featuře. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Dnešní okénko: nahoře datum, pod ním deska s dvířky.
+     Po otevření dvířek se pod deskou objeví karty s obsahem dne. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp"
     tools:context=".ui.TodayFragment">
 
-    <TextView
-        android:id="@+id/tvTodayDate"
-        android:layout_width="wrap_content"
+    <!-- clipChildren="false": otevřená dvířka mohou přesahovat přes okraj desky i stránky -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textColor="@color/gold"
-        android:textSize="48sp"
-        android:textStyle="bold"
-        tools:text="8. prosince" />
+        android:clipChildren="false"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <TextView
-        android:id="@+id/tvDaysLeft"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textColor="@color/frost"
-        android:textSize="18sp"
-        tools:text="Do Štědrého dne zbývá 16 dní" />
+        <TextView
+            android:id="@+id/tvTodayDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/gold"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            tools:text="8. prosince" />
 
-    <TextView
-        android:id="@+id/tvTodayPreview"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:gravity="center"
-        android:textColor="@color/cream"
-        android:textSize="18sp"
-        tools:text="Dnešní písnička: Jingle Bells" />
+        <TextView
+            android:id="@+id/tvDaysLeft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/frost"
+            android:textSize="18sp"
+            tools:text="Do Štědrého dne zbývá 16 dní" />
 
-</LinearLayout>
+        <!-- Deska kalendáře s jedním okénkem -->
+        <FrameLayout
+            android:id="@+id/layoutBoard"
+            android:layout_width="240dp"
+            android:layout_height="280dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_board"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:padding="16dp">
+
+            <!-- Co je za dvířky -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_window_inside"
+                android:gravity="center"
+                android:text="@string/today_behind_door"
+                android:textSize="72sp" />
+
+            <!-- Dvířka, která se po klepnutí otevřou -->
+            <LinearLayout
+                android:id="@+id/layoutDoor"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_door"
+                android:clickable="true"
+                android:contentDescription="@string/today_door_description"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvDoorNumber"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/gold_dark"
+                    android:textSize="96sp"
+                    android:textStyle="bold"
+                    tools:text="8" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/today_door_hint"
+                    android:textColor="@color/gold_dark"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Den, ke kterému ještě není obsah -->
+        <TextView
+            android:id="@+id/tvNoContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="@string/today_no_content"
+            android:textColor="@color/cream"
+            android:textSize="18sp"
+            android:visibility="gone" />
+
+        <!-- Obsah okénka – schovaný, dokud se dvířka neotevřou -->
+        <LinearLayout
+            android:id="@+id/layoutContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- Písnička dne -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Advent.ContentCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/today_song_label"
+                        android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                    <TextView
+                        android:id="@+id/tvSongTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/cream"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        tools:text="Jingle Bells" />
+
+                    <Button
+                        android:id="@+id/btnSong"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/today_song_button" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Zajímavost dne -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Advent.ContentCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/today_fact_label"
+                        android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                    <TextView
+                        android:id="@+id/tvFunFact"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/cream"
+                        android:textSize="16sp"
+                        tools:text="Jingle Bells byla první písnička zahraná ve vesmíru." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Video dne -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Advent.ContentCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/today_video_label"
+                        android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                    <TextView
+                        android:id="@+id/tvVideoTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/cream"
+                        android:textSize="16sp"
+                        tools:text="Gemini 6 a Jingle Bells ve vesmíru" />
+
+                    <Button
+                        android:id="@+id/btnVideo"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/today_video_button" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Výzva dne (odškrtávání přidáme spolu s ukládáním postupu) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Advent.ContentCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/today_challenge_label"
+                        android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                    <TextView
+                        android:id="@+id/tvChallenge"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/cream"
+                        android:textSize="16sp"
+                        tools:text="Pusť si dnešní písničku a zazpívej aspoň refrén nahlas." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
