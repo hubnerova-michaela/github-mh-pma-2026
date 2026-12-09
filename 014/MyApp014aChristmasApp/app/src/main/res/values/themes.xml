@@ -60,6 +60,26 @@
         <item name="textEndPadding">4dp</item>
     </style>
 
+    <!-- Ukazatel postupu v Souhrnu (zlatý na zelené dráze, max = 24 okének) -->
+    <style name="Widget.Advent.SummaryProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="android:max">24</item>
+        <item name="indicatorColor">@color/gold</item>
+        <item name="trackColor">@color/pine</item>
+        <item name="trackThickness">10dp</item>
+        <item name="trackCornerRadius">5dp</item>
+    </style>
+
+    <!-- Jeden sloupeček v přehledu nálad (emoji a pod ním počet).
+         parent="" = styl nedědí z "Widget.Advent" (tečka v názvu by jinak znamenala dědičnost) -->
+    <style name="Widget.Advent.MoodCount" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/cream</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
     <!-- Malý nadpis nad obsahem karty -->
     <style name="TextAppearance.Advent.CardLabel" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:fontFamily">@font/baloo2</item>

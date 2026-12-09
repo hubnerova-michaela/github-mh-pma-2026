@@ -10,7 +10,6 @@
     <string name="nav_day">{day}. prosince</string>
 
     <!-- Dočasné texty, než obrazovky naplníme -->
-    <string name="placeholder_summary">Souhrn adventu</string>
     <string name="placeholder_about">O aplikaci</string>
 
     <!-- Dnes -->
@@ -47,6 +46,32 @@
     <string name="calendar_locked">Tohle okénko se otevře %d. prosince.</string>
     <string name="calendar_opened_emoji">🎁</string>
     <string name="calendar_opened_window">%1$s\n%2$d</string>
+
+    <!-- Souhrn -->
+    <string name="summary_title">Tvůj advent</string>
+    <string name="summary_not_started">Advent ještě nezačal. Statistiky se začnou plnit 1. prosince.</string>
+    <string name="summary_last_day">Dnes je poslední okénko!</string>
+    <plurals name="summary_windows_left">
+        <item quantity="one">Do konce adventu zbývá ještě %d okénko.</item>
+        <item quantity="few">Do konce adventu zbývají ještě %d okénka.</item>
+        <item quantity="many">Do konce adventu zbývá ještě %d okénka.</item>
+        <item quantity="other">Do konce adventu zbývá ještě %d okének.</item>
+    </plurals>
+    <string name="summary_finished">Advent skončil a tohle je jeho souhrn. Veselé Vánoce! 🎄</string>
+    <string name="summary_opened_label">🎁 Otevřená okénka</string>
+    <string name="summary_challenges_label">⭐ Splněné výzvy</string>
+    <string name="summary_streak_label">🔥 Nejdelší série otevřených dní</string>
+    <plurals name="summary_streak">
+        <item quantity="one">%d den v řadě</item>
+        <item quantity="few">%d dny v řadě</item>
+        <item quantity="many">%d dne v řadě</item>
+        <item quantity="other">%d dní v řadě</item>
+    </plurals>
+    <string name="summary_moods_label">😊 Nálady</string>
+    <string name="summary_count">%1$d / %2$d</string>
+    <string name="summary_mood_count">%1$s\n%2$d</string>
+    <string name="summary_top_mood">Nejčastější nálada: %s</string>
+    <string name="summary_no_mood">Zatím žádná vybraná nálada</string>
 
     <!-- Nálady (ukládá se přímo emoji) -->
     <string name="mood_great">🤩</string>

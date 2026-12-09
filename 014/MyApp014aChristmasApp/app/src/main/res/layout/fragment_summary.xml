@@ -1,15 +1,196 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Souhrn adventu: statistiky z databáze (otevřená okénka, výzvy, série, nálady) -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ui.SummaryFragment">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="@string/placeholder_summary"
-        android:textSize="24sp" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</FrameLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/summary_title"
+            android:textColor="@color/gold"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <!-- Zpráva podle toho, jestli advent ještě běží, nebo už skončil -->
+        <TextView
+            android:id="@+id/tvSummaryMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/frost"
+            android:textSize="16sp"
+            tools:text="Do konce adventu zbývá ještě 15 okének." />
+
+        <!-- Otevřená okénka -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Advent.ContentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_opened_label"
+                    android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                <TextView
+                    android:id="@+id/tvOpenedCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/cream"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    tools:text="9 / 24" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressOpened"
+                    style="@style/Widget.Advent.SummaryProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Splněné výzvy -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Advent.ContentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_challenges_label"
+                    android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                <TextView
+                    android:id="@+id/tvChallengesCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/cream"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    tools:text="4 / 24" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressChallenges"
+                    style="@style/Widget.Advent.SummaryProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Nejdelší série otevřených dní za sebou -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Advent.ContentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_streak_label"
+                    android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                <TextView
+                    android:id="@+id/tvStreak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/cream"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    tools:text="3 dny v řadě" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Nálady: kolikrát byla která vybraná -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Advent.ContentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_moods_label"
+                    android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                <!-- Pět sloupečků: emoji a pod ním počet (texty doplní kód) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvMoodGreat"
+                        style="@style/Widget.Advent.MoodCount"
+                        tools:text="🤩" />
+
+                    <TextView
+                        android:id="@+id/tvMoodHappy"
+                        style="@style/Widget.Advent.MoodCount"
+                        tools:text="😊" />
+
+                    <TextView
+                        android:id="@+id/tvMoodOk"
+                        style="@style/Widget.Advent.MoodCount"
+                        tools:text="😐" />
+
+                    <TextView
+                        android:id="@+id/tvMoodTired"
+                        style="@style/Widget.Advent.MoodCount"
+                        tools:text="😴" />
+
+                    <TextView
+                        android:id="@+id/tvMoodSad"
+                        style="@style/Widget.Advent.MoodCount"
+                        tools:text="😢" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTopMood"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:textColor="@color/frost"
+                    android:textSize="15sp"
+                    tools:text="Nejčastější nálada: 😊" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
