@@ -10,8 +10,9 @@
     <string name="nav_day">{day}. prosince</string>
     <string name="nav_mikulas">Mikulášská hra</string>
 
-    <!-- Dočasné texty, než obrazovky naplníme -->
-    <string name="placeholder_about">O aplikaci</string>
+    <!-- Hlavička bočního menu -->
+    <string name="drawer_header_emoji">🎄</string>
+    <string name="drawer_header_subtitle">24 okének do Vánoc</string>
 
     <!-- Dnes -->
     <string name="today_date">%d. prosince</string>
@@ -104,6 +105,16 @@
     <string name="mood_ok">😐</string>
     <string name="mood_tired">😴</string>
     <string name="mood_sad">😢</string>
+
+    <!-- O aplikaci -->
+    <string name="about_version">Verze %s</string>
+    <string name="about_description_label">🎁 O aplikaci</string>
+    <string name="about_description">Adventní kalendář v telefonu. Každý den od 1. do 24. prosince se otevře jedno okénko s písničkou, zajímavostí, videem a malou výzvou.</string>
+    <string name="about_how_label">✨ Jak to funguje</string>
+    <string name="about_how">• Okénka se otevírají podle data v telefonu.\n• Výzvu dne si můžeš odškrtnout a zapsat náladu.\n• V Kalendáři jsou vidět otevřená, zmeškaná i zamčená okénka.\n• Souhrn ukazuje, jaký byl tvůj advent.\n• Na Mikuláše a Štědrý den čeká překvapení.\n• V Nastavení jde nasimulovat libovolný den.</string>
+    <string name="about_author_label">👩‍💻 Autorka</string>
+    <string name="about_author">Michaela Hübnerová\nProgramování mobilních aplikací, 2026</string>
+    <string name="about_sources">Písmo Baloo 2 (Ek Type), licence SIL Open Font License 1.1.</string>
 
     <!-- Nastavení -->
     <string name="settings_title">Testovací režim</string>
