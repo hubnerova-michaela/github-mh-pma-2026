@@ -24,6 +24,15 @@
             app:titleTextAppearance="@style/TextAppearance.Advent.Toolbar"
             app:titleTextColor="@color/cream" />
 
+        <!-- Sníh "napadaný" na spodní hraně lišty -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:background="@color/pine_night"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/snow_edge" />
+
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nav_host_fragment"
             android:name="androidx.navigation.fragment.NavHostFragment"
