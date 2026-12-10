@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Položky spodní lišty. ID se musí shodovat s ID fragmentů v nav_graph.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:title="@string/nav_home"
+        android:icon="@android:drawable/ic_menu_view" />
+
+    <item
+        android:id="@+id/profileFragment"
+        android:title="@string/nav_profile"
+        android:icon="@android:drawable/ic_menu_myplaces" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:title="@string/nav_settings"
+        android:icon="@android:drawable/ic_menu_preferences" />
+
+    <item
+        android:id="@+id/aboutFragment"
+        android:title="@string/nav_about"
+        android:icon="@android:drawable/ic_menu_agenda" />
+</menu>

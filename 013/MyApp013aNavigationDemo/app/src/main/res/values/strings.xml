@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Navigace demo</string>
+
+    <!-- Názvy obrazovek (nadpis v liště i položky v menu) -->
+    <string name="nav_home">Domů</string>
+    <string name="nav_profile">Profil</string>
+    <string name="nav_settings">Nastavení</string>
+    <string name="nav_about">O aplikaci</string>
+
+    <!-- Text uprostřed fragmentů, aby bylo poznat, kde zrovna jsem -->
+    <string name="text_home">HOME FRAGMENT</string>
+    <string name="text_profile">PROFILE FRAGMENT</string>
+    <string name="text_settings">SETTINGS FRAGMENT</string>
+    <string name="text_about">ABOUT FRAGMENT</string>
+</resources>
