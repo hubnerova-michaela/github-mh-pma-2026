@@ -31,6 +31,9 @@ class TodayFragment : Fragment() {
 
         // Na Mikuláše má okénko navíc minihru
         private const val MIKULAS_DAY = 6
+
+        // Na Štědrý den jsou jiná dvířka, padá sníh a je tu vánoční přání
+        private const val CHRISTMAS_DAY = 24
     }
 
     private var _binding: FragmentTodayBinding? = null
@@ -43,6 +46,9 @@ class TodayFragment : Fragment() {
 
     // Postup v dnešním dni – načtený z databáze, po každé změně ho uložíme znovu
     private lateinit var progress: DayProgress
+
+    // Padající sníh (jen na Štědrý den)
+    private var snowfall: Snowfall? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -108,6 +114,14 @@ class TodayFragment : Fragment() {
         // Tlačítko do Mikulášské hry (karta je vidět jen 6. prosince, viz revealContent)
         binding.btnMikulasGame.setOnClickListener {
             findNavController().navigate(R.id.mikulasFragment)
+        }
+
+        // Štědrý den: jiná dvířka a tlačítko do Souhrnu
+        if (day == CHRISTMAS_DAY) {
+            styleChristmasDoor()
+        }
+        binding.btnChristmasSummary.setOnClickListener {
+            findNavController().navigate(R.id.summaryFragment)
         }
 
         if (progress.opened) {
@@ -185,6 +199,22 @@ class TodayFragment : Fragment() {
         if (progress.day == MIKULAS_DAY) {
             revealView(binding.cardMikulas, animate)
         }
+
+        if (progress.day == CHRISTMAS_DAY) {
+            revealView(binding.cardChristmas, animate)
+            snowfall = Snowfall(binding.layoutSnow)
+            snowfall?.start()
+        }
+    }
+
+    // Dvířka na Štědrý den: tmavě zelená se zlatem a za nimi stromeček místo dárku
+    private fun styleChristmasDoor() {
+        val gold = requireContext().getColor(R.color.gold)
+        binding.layoutDoor.setBackgroundResource(R.drawable.bg_door_christmas)
+        binding.tvDoorNumber.setTextColor(gold)
+        binding.tvDoorHint.setTextColor(gold)
+        binding.tvDoorHint.setText(R.string.christmas_door_hint)
+        binding.tvBehindDoor.setText(R.string.christmas_behind_door)
     }
 
     // Zobrazí view; při animaci se plynule vysune zespodu
@@ -223,6 +253,9 @@ class TodayFragment : Fragment() {
         // Když uživatel odejde uprostřed animace, zrušíme ji.
         // withEndAction se pak nespustí a nesáhne na binding, který už je null.
         binding.layoutDoor.animate().cancel()
+        // Sníh padá nekonečně dlouho -> animace musíme zastavit sami
+        snowfall?.stop()
+        snowfall = null
         super.onDestroyView()
         _binding = null
     }

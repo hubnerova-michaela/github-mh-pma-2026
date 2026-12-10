@@ -74,6 +74,14 @@
     <string name="summary_top_mood">Nejčastější nálada: %s</string>
     <string name="summary_no_mood">Zatím žádná vybraná nálada</string>
 
+    <!-- Štědrý den (24. prosince) -->
+    <string name="christmas_door_hint">Štědrý den 🎄</string>
+    <string name="christmas_behind_door">🎄</string>
+    <string name="christmas_title">Veselé Vánoce!</string>
+    <string name="christmas_text">Dnešním okénkem advent končí. Podívej se, jaký byl ten tvůj.</string>
+    <string name="christmas_button">Zobrazit souhrn</string>
+    <string name="snowflake">❄</string>
+
     <!-- Mikuláš (6. prosince) -->
     <string name="mikulas_card_label">🎅 Mikulášská nadílka</string>
     <string name="mikulas_card_text">K mikulášskému okénku patří hra. Ukaž, jestli patříš mezi anděly!</string>
