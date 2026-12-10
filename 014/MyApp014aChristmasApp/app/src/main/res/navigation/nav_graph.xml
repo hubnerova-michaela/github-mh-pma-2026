@@ -39,6 +39,12 @@
             app:argType="integer" />
     </fragment>
 
+    <!-- Mikulášská minihra (otevírá se z okénka 6. prosince) -->
+    <fragment
+        android:id="@+id/mikulasFragment"
+        android:name="com.example.myapp014achristmasapp.ui.MikulasFragment"
+        android:label="@string/nav_mikulas" />
+
     <!-- Doplňkové obrazovky v bočním menu -->
     <fragment
         android:id="@+id/settingsFragment"

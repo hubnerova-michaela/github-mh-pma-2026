@@ -90,6 +90,45 @@
             </LinearLayout>
         </FrameLayout>
 
+        <!-- Jen 6. prosince: pozvánka do Mikulášské hry (ukáže se po otevření dvířek) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMikulas"
+            style="@style/Widget.Advent.ContentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:visibility="gone"
+            app:strokeColor="@color/gold"
+            app:strokeWidth="2dp"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mikulas_card_label"
+                    android:textAppearance="@style/TextAppearance.Advent.CardLabel" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mikulas_card_text"
+                    android:textColor="@color/cream"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnMikulasGame"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/mikulas_card_button" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Den, ke kterému ještě není obsah -->
         <TextView
             android:id="@+id/tvNoContent"

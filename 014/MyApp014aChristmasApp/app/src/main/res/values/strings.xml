@@ -8,6 +8,7 @@
     <string name="nav_settings">Nastavení</string>
     <string name="nav_about">O aplikaci</string>
     <string name="nav_day">{day}. prosince</string>
+    <string name="nav_mikulas">Mikulášská hra</string>
 
     <!-- Dočasné texty, než obrazovky naplníme -->
     <string name="placeholder_about">O aplikaci</string>
@@ -72,6 +73,22 @@
     <string name="summary_mood_count">%1$s\n%2$d</string>
     <string name="summary_top_mood">Nejčastější nálada: %s</string>
     <string name="summary_no_mood">Zatím žádná vybraná nálada</string>
+
+    <!-- Mikuláš (6. prosince) -->
+    <string name="mikulas_card_label">🎅 Mikulášská nadílka</string>
+    <string name="mikulas_card_text">K mikulášskému okénku patří hra. Ukaž, jestli patříš mezi anděly!</string>
+    <string name="mikulas_card_button">Zahrát si</string>
+    <string name="game_title">Anděl, nebo čert?</string>
+    <string name="game_rules">Klepej na anděly 😇 (+1 bod). Čerty 😈 nech být, každý stojí bod. Hra trvá 20 sekund.</string>
+    <string name="game_angel">😇</string>
+    <string name="game_devil">😈</string>
+    <string name="game_score">Body: %d</string>
+    <string name="game_time">Čas: %d s</string>
+    <string name="game_start">Začít hru</string>
+    <string name="game_again">Hrát znovu</string>
+    <string name="game_result_good">Mikuláš je spokojený, nadílka je tvoje! 🍬</string>
+    <string name="game_result_bad">Tentokrát vyhráli čerti 😈 Zkus to znovu!</string>
+    <string name="game_best">Nejlepší skóre: %d</string>
 
     <!-- Nálady (ukládá se přímo emoji) -->
     <string name="mood_great">🤩</string>

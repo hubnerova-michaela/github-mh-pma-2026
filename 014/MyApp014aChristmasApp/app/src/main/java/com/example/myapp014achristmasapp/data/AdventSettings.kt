@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 
 // Instance DataStore na úrovni souboru (top-level), stejně jako v MyApp008bDataStore.
-// Je tady, a ne ve fragmentu, protože ji potřebuje víc obrazovek (Nastavení, Dnes, Kalendář).
+// Je tady, a ne ve fragmentu, protože ji potřebuje víc obrazovek (Nastavení, Dnes, Kalendář, hra).
 val Context.dataStore by preferencesDataStore(name = "advent_settings")
 
 object AdventSettings {
@@ -16,6 +16,7 @@ object AdventSettings {
     // Klíče pro uložené hodnoty (typově bezpečné)
     val SIMULATE_KEY = booleanPreferencesKey("SIMULATE")
     val SIMULATED_DAY_KEY = intPreferencesKey("SIMULATED_DAY")
+    val MIKULAS_BEST_KEY = intPreferencesKey("MIKULAS_BEST") // nejlepší skóre v Mikulášské hře
 
     // Vrátí dnešní den adventu:
     //  - v testovacím režimu den nastavený v Nastavení,

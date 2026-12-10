@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.view.children
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.example.myapp014achristmasapp.R
 import com.example.myapp014achristmasapp.data.AdventContent
 import com.example.myapp014achristmasapp.data.AdventDatabaseInstance
@@ -27,6 +28,9 @@ class TodayFragment : Fragment() {
     companion object {
         // Název argumentu navigace (stejný jako <argument android:name="day"> v nav_graph.xml)
         const val ARG_DAY = "day"
+
+        // Na Mikuláše má okénko navíc minihru
+        private const val MIKULAS_DAY = 6
     }
 
     private var _binding: FragmentTodayBinding? = null
@@ -101,6 +105,11 @@ class TodayFragment : Fragment() {
         // Bez většího "odstupu kamery" by se dvířka při otočení v 3D moc deformovala
         binding.layoutDoor.cameraDistance = 8000 * resources.displayMetrics.density
 
+        // Tlačítko do Mikulášské hry (karta je vidět jen 6. prosince, viz revealContent)
+        binding.btnMikulasGame.setOnClickListener {
+            findNavController().navigate(R.id.mikulasFragment)
+        }
+
         if (progress.opened) {
             // Okénko už bylo otevřené dřív -> rovnou ho ukážeme otevřené, bez animace
             binding.layoutDoor.rotationY = 75f
@@ -168,15 +177,24 @@ class TodayFragment : Fragment() {
             .start()
     }
 
-    // Ukáže obsah (nebo hlášku, že chybí); při animaci se plynule vysune zespodu
+    // Ukáže obsah (nebo hlášku, že chybí); na Mikuláše navíc kartu s minihrou
     private fun revealContent(hasContent: Boolean, animate: Boolean) {
         val target = if (hasContent) binding.layoutContent else binding.tvNoContent
-        target.visibility = View.VISIBLE
+        revealView(target, animate)
+
+        if (progress.day == MIKULAS_DAY) {
+            revealView(binding.cardMikulas, animate)
+        }
+    }
+
+    // Zobrazí view; při animaci se plynule vysune zespodu
+    private fun revealView(view: View, animate: Boolean) {
+        view.visibility = View.VISIBLE
 
         if (animate) {
-            target.alpha = 0f
-            target.translationY = 60f
-            target.animate()
+            view.alpha = 0f
+            view.translationY = 60f
+            view.animate()
                 .alpha(1f)
                 .translationY(0f)
                 .setDuration(500)
