@@ -147,7 +147,7 @@ class TodayFragment : Fragment() {
         binding.tvFunFact.text = content.funFact
         binding.tvVideoTitle.text = content.videoTitle
 
-        binding.btnSpotify.setOnClickListener { openLink(content.spotifyUrl) }
+        binding.btnSpotify.setOnClickListener { openSpotify(content.spotifyUrl) }
         binding.btnYoutube.setOnClickListener { openLink(content.youtubeUrl) }
         binding.btnVideo.setOnClickListener { openLink(content.videoUrl) }
 
@@ -238,6 +238,18 @@ class TodayFragment : Fragment() {
         progress = newProgress
         viewLifecycleOwner.lifecycleScope.launch {
             dao.save(newProgress)
+        }
+    }
+
+    // Aplikace Spotify na některých zařízeních odkaz https://open.spotify.com/... jen otevře
+    // a písničku nenajde. Odkaz ve tvaru spotify:track:ID otevře rovnou danou písničku.
+    private fun openSpotify(url: String) {
+        val trackId = url.substringAfter("/track/").substringBefore("?")
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("spotify:track:$trackId")))
+        } catch (e: ActivityNotFoundException) {
+            // Spotify není nainstalované, otevře se webová verze
+            openLink(url)
         }
     }
 
