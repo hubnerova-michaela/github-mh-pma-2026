@@ -227,13 +227,30 @@
                             android:textStyle="bold"
                             tools:text="Jingle Bells" />
 
-                        <Button
-                            android:id="@+id/btnSong"
-                            style="@style/Widget.Material3.Button.TonalButton"
-                            android:layout_width="wrap_content"
+                        <!-- Dvě tlačítka vedle sebe, každé zabere polovinu šířky (weight 1) -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="@string/today_song_button" />
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/btnSpotify"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:text="@string/today_song_spotify" />
+
+                            <Button
+                                android:id="@+id/btnYoutube"
+                                style="@style/Widget.Material3.Button.TonalButton"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/today_song_youtube" />
+                        </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

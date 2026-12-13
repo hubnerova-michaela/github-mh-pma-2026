@@ -147,7 +147,8 @@ class TodayFragment : Fragment() {
         binding.tvFunFact.text = content.funFact
         binding.tvVideoTitle.text = content.videoTitle
 
-        binding.btnSong.setOnClickListener { openLink(content.songUrl) }
+        binding.btnSpotify.setOnClickListener { openLink(content.spotifyUrl) }
+        binding.btnYoutube.setOnClickListener { openLink(content.youtubeUrl) }
         binding.btnVideo.setOnClickListener { openLink(content.videoUrl) }
 
         // Výzva: nejdřív nastavíme uložený stav, až potom listener (jinak by se hned uložilo)

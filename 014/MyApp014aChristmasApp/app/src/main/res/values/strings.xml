@@ -27,7 +27,8 @@
     <string name="today_door_description">Otevřít dnešní okénko</string>
     <string name="today_behind_door">🎁</string>
     <string name="today_song_label">🎵 Písnička dne</string>
-    <string name="today_song_button">Poslechnout</string>
+    <string name="today_song_spotify">Spotify</string>
+    <string name="today_song_youtube">YouTube</string>
     <string name="today_fact_label">💡 Zajímavost dne</string>
     <string name="today_video_label">🎬 Video dne</string>
     <string name="today_video_button">Pustit video</string>
